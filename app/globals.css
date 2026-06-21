@@ -1,0 +1,190 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Day mode — warm pastel meadow */
+    --background: 40 60% 96%;
+    --background-2: 45 70% 92%;
+    --foreground: 30 30% 20%;
+    --card: 0 0% 100%;
+    --card-foreground: 30 30% 20%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 30 30% 20%;
+    --primary: 18 80% 62%;
+    --primary-foreground: 40 80% 98%;
+    --secondary: 32 60% 90%;
+    --secondary-foreground: 30 30% 25%;
+    --muted: 38 50% 93%;
+    --muted-foreground: 30 15% 45%;
+    --accent: 280 55% 78%;
+    --accent-foreground: 280 40% 30%;
+    --destructive: 4 75% 65%;
+    --destructive-foreground: 40 80% 98%;
+    --border: 32 50% 84%;
+    --input: 32 50% 84%;
+    --ring: 18 80% 62%;
+    --success: 150 50% 60%;
+    --warning: 40 90% 60%;
+    /* Pastel ramps */
+    --p-cream: 42 70% 95%;
+    --p-pink: 340 70% 88%;
+    --p-mint: 160 50% 88%;
+    --p-sky: 200 70% 88%;
+    --p-lavender: 270 55% 88%;
+    --p-peach: 25 80% 90%;
+    --p-yellow: 48 90% 90%;
+    --shadow-color: 30 30% 70%;
+    --grid-line: 30 30% 85%;
+    --radius: 0.5rem;
+    --chart-1: 18 80% 62%;
+    --chart-2: 280 55% 72%;
+    --chart-3: 160 50% 60%;
+    --chart-4: 40 90% 60%;
+    --chart-5: 200 70% 65%;
+  }
+  .dark {
+    /* Night mode — cozy starlight burrow */
+    --background: 250 35% 12%;
+    --background-2: 250 40% 8%;
+    --foreground: 40 30% 92%;
+    --card: 250 35% 16%;
+    --card-foreground: 40 30% 92%;
+    --popover: 250 35% 16%;
+    --popover-foreground: 40 30% 92%;
+    --primary: 18 80% 62%;
+    --primary-foreground: 40 80% 98%;
+    --secondary: 250 30% 22%;
+    --secondary-foreground: 40 30% 92%;
+    --muted: 250 30% 20%;
+    --muted-foreground: 40 15% 65%;
+    --accent: 280 55% 72%;
+    --accent-foreground: 40 30% 96%;
+    --destructive: 4 70% 60%;
+    --destructive-foreground: 40 80% 98%;
+    --border: 250 25% 28%;
+    --input: 250 25% 28%;
+    --ring: 18 80% 62%;
+    --success: 150 45% 55%;
+    --warning: 40 85% 60%;
+    --p-cream: 42 50% 18%;
+    --p-pink: 340 40% 28%;
+    --p-mint: 160 30% 28%;
+    --p-sky: 200 45% 30%;
+    --p-lavender: 270 35% 32%;
+    --p-peach: 25 50% 30%;
+    --p-yellow: 48 55% 28%;
+    --shadow-color: 250 50% 4%;
+    --grid-line: 250 30% 22%;
+    --chart-1: 18 80% 62%;
+    --chart-2: 280 55% 72%;
+    --chart-3: 160 45% 55%;
+    --chart-4: 40 85% 60%;
+    --chart-5: 200 50% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+    box-sizing: border-box;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground;
+    background-image:
+      linear-gradient(to right, hsl(var(--grid-line) / 0.35) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(var(--grid-line) / 0.35) 1px, transparent 1px);
+    background-size: 32px 32px;
+    background-attachment: fixed;
+  }
+}
+
+@layer components {
+  /* Chunky pixel border using layered box-shadows */
+  .pixel-border {
+    box-shadow:
+      0 -4px 0 0 hsl(var(--foreground)),
+      0 4px 0 0 hsl(var(--foreground)),
+      -4px 0 0 0 hsl(var(--foreground)),
+      4px 0 0 0 hsl(var(--foreground));
+  }
+  .pixel-border-2 {
+    box-shadow:
+      0 -3px 0 0 hsl(var(--border)),
+      0 3px 0 0 hsl(var(--primary)),
+      -3px 0 0 0 hsl(var(--border)),
+      3px 0 0 0 hsl(var(--primary));
+  }
+  /* Hard chunky shadow */
+  .pixel-shadow {
+    box-shadow: 4px 4px 0 0 hsl(var(--shadow-color) / 0.45);
+  }
+  .pixel-shadow-sm {
+    box-shadow: 3px 3px 0 0 hsl(var(--shadow-color) / 0.4);
+  }
+  .pixel-shadow-lg {
+    box-shadow: 6px 6px 0 0 hsl(var(--shadow-color) / 0.5);
+  }
+  .pixel-shadow-primary {
+    box-shadow: 5px 5px 0 0 hsl(var(--primary));
+  }
+
+  /* Inventory panel — minecraft chest-like */
+  .inventory-panel {
+    @apply bg-card pixel-border pixel-shadow;
+    border-radius: 4px;
+  }
+
+  /* Inventory slot */
+  .slot {
+    @apply bg-secondary flex items-center justify-center;
+    border: 2px solid hsl(var(--foreground) / 0.6);
+    border-radius: 4px;
+    aspect-ratio: 1;
+  }
+  .slot:hover {
+    @apply bg-accent/40;
+  }
+
+  /* Font utility classes */
+  .font-heading { font-family: var(--font-fredoka), system-ui, sans-serif; }
+  .font-body { font-family: var(--font-nunito), system-ui, sans-serif; }
+  .font-btn { font-family: var(--font-quicksand), system-ui, sans-serif; }
+  .font-pixel { font-family: var(--font-pixelify), monospace; }
+
+  /* Pixel rendering for images and canvas */
+  .pixelated {
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+  }
+
+  /* No-blur scrollbar */
+  .pixel-scroll::-webkit-scrollbar { width: 8px; height: 8px; }
+  .pixel-scroll::-webkit-scrollbar-track { background: hsl(var(--muted)); border-radius: 0; }
+  .pixel-scroll::-webkit-scrollbar-thumb { background: hsl(var(--primary)); border-radius: 0; }
+
+  /* Subtle dotted texture for cozy feel */
+  .cot-texture {
+    background-image: radial-gradient(hsl(var(--foreground) / 0.04) 1px, transparent 1px);
+    background-size: 10px 10px;
+  }
+}
+
+@layer utilities {
+  /* Pixel-perfect grid backgrounds */
+  .bg-pixel-grid {
+    background-image:
+      linear-gradient(to right, hsl(var(--grid-line)) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(var(--grid-line)) 1px, transparent 1px);
+    background-size: 16px 16px;
+  }
+  .text-shadow-pixel {
+    text-shadow: 2px 2px 0 hsl(var(--shadow-color) / 0.5);
+  }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+}
